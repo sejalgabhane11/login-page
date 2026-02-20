@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Login & Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff8008,#ffc837);
+}
+
+.container{
+    width:850px;
+    height:500px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+.form-container{
+    position:absolute;
+    width:50%;
+    height:100%;
+    transition:0.6s ease-in-out;
+    padding:60px;
+}
+
+.sign-in{
+    left:0;
+    z-index:2;
+}
+
+.sign-up{
+    left:0;
+    opacity:0;
+    z-index:1;
+}
+
+.container.active .sign-in{
+    transform:translateX(100%);
+    opacity:0;
+}
+
+.container.active .sign-up{
+    transform:translateX(100%);
+    opacity:1;
+    z-index:5;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:25px;
+    background:#f0f0f0;
+}
+
+button{
+    padding:12px 45px;
+    border:none;
+    border-radius:25px;
+    background:#ff8008;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff5500;
+}
+
+.overlay{
+    position:absolute;
+    width:50%;
+    height:100%;
+    left:50%;
+    background:linear-gradient(135deg,#ff8008,#ffc837);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    transition:0.6s ease-in-out;
+}
+
+.container.active .overlay{
+    transform:translateX(-100%);
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- Login -->
+    <div class="form-container sign-in">
+        <h2>Sign In</h2>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+    </div>
+
+    <!-- Register -->
+    <div class="form-container sign-up">
+        <h2>Create Account</h2>
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Register</button>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay">
+        <div>
+            <h2>Hello, Friend!</h2>
+            <p>Enter your details and start journey with us</p>
+            <br>
+            <button onclick="toggle()">Switch Form</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggle(){
+    document.getElementById("container").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
